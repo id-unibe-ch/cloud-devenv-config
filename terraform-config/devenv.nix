@@ -1,17 +1,16 @@
-{ pkgs, multiverse, ... }:
+{ multiverse, ... }:
 let
-  # Disable python3-ecdsa test which fail in container.
-  #
-  # The library is used by checkov.
-  ecdsa = pkgs.python3Packages.ecdsa.overridePythonAttrs (oldAttrs: {
-    disabledTests = (oldAttrs.disabledTests or [ ]) ++ [
-      "test_multithreading_with_interrupts"
-    ];
-  });
-
   checkov = multiverse.checkov."3.3.9".overridePythonAttrs (oldAttrs: {
     dependencies = map (
-      dependency: if (dependency.pname or null) == "ecdsa" then ecdsa else dependency
+      dependency:
+      if (dependency.pname or null) == "ecdsa" then
+        dependency.overridePythonAttrs (attrs: {
+          disabledTests = (attrs.disabledTests or [ ]) ++ [
+            "test_multithreading_with_interrupts"
+          ];
+        })
+      else
+        dependency
     ) oldAttrs.dependencies;
   });
 
