@@ -6,6 +6,7 @@ Following base configurations are provided:
 
 - [Terraform](/terraform-config/README.md)
 - [Zensical](/zensical-config/README.md) for projects managing documentation based on Zensical static code generator
+- [Mkdocs](/mkdocs-config/README.md) for projects managing documentation based on Mkdocs static code generator
 
 ## Usage
 
