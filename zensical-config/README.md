@@ -11,16 +11,10 @@ You have to add following structure to enable the shared configuration.
 imports:
   - cloud-config
 
-nixpkgs:
-  allow_unfree: true
-
 inputs:
   cloud-config:
-    url: github:id-unibe-ch/cloud-devenv-config?dir=zensical-config&ref=v1
+    url: github:id-unibe-ch/cloud-devenv-config?dir=zensical-config&ref=v3
     flake: false
-
-  git-hooks:
-    url: github:cachix/git-hooks.nix
 ```
 
 This example pins the shared configuration to a rolling tag (see [here](../README.md) for an explanation. If you want the latest version / another tag you can specify that with the `ref` url parameter.
